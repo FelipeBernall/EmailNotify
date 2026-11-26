@@ -1,0 +1,37 @@
+services:
+
+  postgres-usuario:
+    image: postgres:16
+    container_name: emailnotify-usuario-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${USUARIO_DB_NAME}
+      POSTGRES_USER: ${USUARIO_DB_USER}
+      POSTGRES_PASSWORD: ${USUARIO_DB_PASSWORD}
+
+    ports:
+      - "${USUARIO_DB_PORT}:5432"
+
+    volumes:
+      - usuario_data:/var/lib/postgresql/data
+
+  postgres-email:
+    image: postgres:16
+    container_name: emailnotify-email-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${EMAIL_DB_NAME}
+      POSTGRES_USER: ${EMAIL_DB_USER}
+      POSTGRES_PASSWORD: ${EMAIL_DB_PASSWORD}
+
+    ports:
+      - "${EMAIL_DB_PORT}:5432"
+
+    volumes:
+      - email_data:/var/lib/postgresql/data
+
+volumes:
+  usuario_data:
+  email_data:
